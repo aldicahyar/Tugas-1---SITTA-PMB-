@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login ke SITTA - Sistem Informasi Distribusi Bahan Ajar Universitas Terbuka">
+  <title>Login — SITTA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- halaman login -->
+  <div class="login-page" id="loginPage">
+    <!-- Animated Background Orbs -->
+    <div class="login-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+      <div class="brand">
+        <div class="logo-lg">SI</div>
+        <h1>SITTA</h1>
+        <p>Sistem Informasi Distribusi Bahan Ajar</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <div class="input-icon-wrapper">
+            <span class="icon-left">✉</span>
+            <input
+              type="email"
+              id="email"
+              class="form-control"
+              placeholder="contoh@ut.ac.id"
+              autocomplete="email"
+              required
+            >
+          </div>
+          <div class="form-error" id="emailError"></div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-icon-wrapper">
+            <span class="icon-left">🔒</span>
+            <input
+              type="password"
+              id="password"
+              class="form-control"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" class="icon-right" id="togglePassword" aria-label="Toggle password visibility">👁</button>
+          </div>
+          <div class="form-error" id="passwordError"></div>
+          <div class="password-strength" id="passwordStrength">
+            <div class="bar" id="strengthBar"></div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">
+          Masuk
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <a href="#" id="forgotPasswordLink">Lupa password?</a>
+        <span class="login-footer-sep">·</span>
+        <a href="#" id="registerLink">Daftar akun baru</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal lupa password -->
+  <div class="modal-overlay" id="forgotModal">
+    <div class="modal">
+      <h3>Lupa Password?</h3>
+      <p>Masukkan email yang terdaftar untuk mereset password Anda.</p>
+      <div class="form-group">
+        <div class="input-icon-wrapper">
+          <span class="icon-left">✉</span>
+          <input type="email" id="resetEmail" class="form-control" placeholder="Email terdaftar">
+        </div>
+        <div class="form-error" id="resetEmailError"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="closeModal">Batal</button>
+        <button class="btn btn-primary" id="sendResetBtn">Kirim Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal daftar akun baru -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal">
+      <h3>📝 Daftar Akun Baru</h3>
+      <p>Isi data berikut untuk membuat akun SITTA.</p>
+      <div class="form-group">
+        <label class="form-label" for="regNama">Nama Lengkap</label>
+        <div class="input-icon-wrapper">
+          <span class="icon-left">👤</span>
+          <input type="text" id="regNama" class="form-control" placeholder="Nama lengkap">
+        </div>
+        <div class="form-error" id="regNamaError"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regEmail">Email</label>
+        <div class="input-icon-wrapper">
+          <span class="icon-left">✉</span>
+          <input type="email" id="regEmail" class="form-control" placeholder="Email aktif">
+        </div>
+        <div class="form-error" id="regEmailError"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regPassword">Password</label>
+        <div class="input-icon-wrapper">
+          <span class="icon-left">🔒</span>
+          <input type="password" id="regPassword" class="form-control" placeholder="Minimal 6 karakter">
+        </div>
+        <div class="form-error" id="regPasswordError"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regPasswordConfirm">Konfirmasi Password</label>
+        <div class="input-icon-wrapper">
+          <span class="icon-left">🔒</span>
+          <input type="password" id="regPasswordConfirm" class="form-control" placeholder="Ulangi password">
+        </div>
+        <div class="form-error" id="regPasswordConfirmError"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="closeRegisterModal">Batal</button>
+        <button class="btn btn-primary" id="submitRegisterBtn">Daftar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- tempat notifikasi -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>initLoginPage();</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard SITTA - Sistem Informasi Distribusi Bahan Ajar Universitas Terbuka">
+  <title>Dashboard — SITTA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- sidebar navigasi -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">SI</div>
+      <h2>SITTA</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Menu Utama</div>
+      <a href="dashboard.html" class="nav-link active" id="navDashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="tracking.html" class="nav-link" id="navTracking">
+        <span class="nav-icon">📦</span> Tracking Pengiriman
+      </a>
+      <a href="stok.html" class="nav-link" id="navStok">
+        <span class="nav-icon">📚</span> Stok Bahan Ajar
+      </a>
+      <div class="nav-section">Akun</div>
+      <a href="#" class="nav-link" id="logoutLink">
+        <span class="nav-icon">🚪</span> Logout
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div>
+          <div class="user-name" id="sidebarUserName">User</div>
+          <div class="user-role" id="sidebarUserRole">Role</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- konten utama -->
+  <main class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <h1 id="greetingText">Selamat Datang</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-secondary" id="dateTimeText"></span>
+      </div>
+    </header>
+
+    <section class="content">
+      <!-- navigasi breadcrumb -->
+      <nav class="breadcrumb fade-in" aria-label="breadcrumb">
+        <a href="dashboard.html">🏠 Beranda</a>
+        <span class="separator">/</span>
+        <span class="current">Dashboard</span>
+      </nav>
+
+      <!-- kartu statistik -->
+      <div class="grid-stats" id="statsGrid">
+        <div class="stat-card fade-in-up">
+          <div class="stat-icon blue">📚</div>
+          <div>
+            <div class="stat-value" id="statTotalBA">0</div>
+            <div class="stat-label">Total Bahan Ajar</div>
+          </div>
+        </div>
+        <div class="stat-card fade-in-up" style="animation-delay:.1s">
+          <div class="stat-icon green">📦</div>
+          <div>
+            <div class="stat-value" id="statTotalStok">0</div>
+            <div class="stat-label">Total Stok</div>
+          </div>
+        </div>
+        <div class="stat-card fade-in-up" style="animation-delay:.2s">
+          <div class="stat-icon purple">🏢</div>
+          <div>
+            <div class="stat-value" id="statLokasi">0</div>
+            <div class="stat-label">Lokasi Distribusi</div>
+          </div>
+        </div>
+        <div class="stat-card fade-in-up" style="animation-delay:.3s">
+          <div class="stat-icon amber">📮</div>
+          <div>
+            <div class="stat-value" id="statPengiriman">0</div>
+            <div class="stat-label">Pengiriman Aktif</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- pencarian bahan ajar -->
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+        <h2 style="font-size:1.15rem">Katalog Bahan Ajar</h2>
+        <div class="search-bar">
+          <input type="text" class="form-control" id="searchBA" placeholder="Cari bahan ajar...">
+        </div>
+      </div>
+
+      <!-- grid kartu bahan ajar -->
+      <div class="grid-cards" id="bahanAjarGrid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- tampilan kalau kosong -->
+      <div class="empty-state" id="emptyBA" style="display:none">
+        <div class="icon">🔍</div>
+        <h3>Tidak ditemukan</h3>
+        <p>Bahan ajar yang Anda cari tidak tersedia.</p>
+      </div>
+    <!-- footer -->
+    <footer class="site-footer">
+      &copy; 2025 SITTA — Universitas Terbuka. Sistem Informasi Distribusi Bahan Ajar.
+    </footer>
+  </main>
+
+  <!-- modal konfirmasi logout -->
+  <div class="modal-overlay" id="logoutModal">
+    <div class="modal">
+      <h3>🚪 Konfirmasi Logout</h3>
+      <p>Apakah Anda yakin ingin keluar dari SITTA?</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelLogoutBtn">Batal</button>
+        <button class="btn btn-danger" id="confirmLogoutBtn">Ya, Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- overlay zoom gambar -->
+  <div class="zoom-overlay" id="zoomOverlay"><img src="" alt=""></div>
+
+  <!-- tempat notifikasi -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>initDashboardPage();</script>
+</body>
+</html>

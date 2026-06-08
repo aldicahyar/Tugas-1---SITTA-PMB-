@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tracking Pengiriman SITTA - Lacak status distribusi bahan ajar Universitas Terbuka">
+  <title>Tracking Pengiriman — SITTA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- sidebar navigasi -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">SI</div>
+      <h2>SITTA</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Menu Utama</div>
+      <a href="dashboard.html" class="nav-link" id="navDashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="tracking.html" class="nav-link active" id="navTracking">
+        <span class="nav-icon">📦</span> Tracking Pengiriman
+      </a>
+      <a href="stok.html" class="nav-link" id="navStok">
+        <span class="nav-icon">📚</span> Stok Bahan Ajar
+      </a>
+      <div class="nav-section">Akun</div>
+      <a href="#" class="nav-link" id="logoutLink">
+        <span class="nav-icon">🚪</span> Logout
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div>
+          <div class="user-name" id="sidebarUserName">User</div>
+          <div class="user-role" id="sidebarUserRole">Role</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- konten utama -->
+  <main class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <h1>Tracking Pengiriman</h1>
+      </div>
+    </header>
+
+    <section class="content">
+      <!-- navigasi breadcrumb -->
+      <nav class="breadcrumb fade-in" aria-label="breadcrumb">
+        <a href="dashboard.html">🏠 Beranda</a>
+        <span class="separator">/</span>
+        <span class="current">Tracking Pengiriman</span>
+      </nav>
+
+      <!-- form pencarian DO -->
+      <div class="card mb-3 fade-in-up">
+        <h2 style="font-size:1.05rem;margin-bottom:12px">Lacak Pengiriman Bahan Ajar</h2>
+        <p class="text-secondary" style="font-size:.88rem;margin-bottom:16px">Masukkan nomor DO/Billing untuk melacak status pengiriman Anda.</p>
+        <form id="trackingForm" class="search-bar" style="max-width:100%">
+          <input type="text" class="form-control" id="nomorDO" placeholder="Contoh: 2023001234" required>
+          <button type="submit" class="btn btn-primary" id="searchTrackingBtn">🔍 Cari</button>
+        </form>
+        <div class="form-error mt-1" id="trackingError"></div>
+        <div class="kbd-hint">Tekan <kbd>Enter</kbd> untuk mencari</div>
+      </div>
+
+      <!-- hasil tracking -->
+      <div id="trackingResult" style="display:none">
+        <!-- Detail Info -->
+        <div class="card mb-3 tracking-result">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+            <h2 style="font-size:1.05rem">Detail Pengiriman</h2>
+            <span id="statusBadgeContainer"></span>
+          </div>
+          <div class="detail-grid" id="detailGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- timeline perjalanan -->
+        <div class="card tracking-result" style="animation-delay:.15s">
+          <h2 style="font-size:1.05rem;margin-bottom:18px">📍 Riwayat Perjalanan</h2>
+          <div class="timeline" id="timeline">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- tampilan kalau belum cari -->
+      <div class="empty-state" id="trackingEmpty">
+        <div class="icon">📦</div>
+        <h3>Masukkan Nomor DO</h3>
+        <p>Ketik nomor DO/Billing di atas untuk melihat status pengiriman.</p>
+      </div>
+    <!-- footer -->
+    <footer class="site-footer">
+      &copy; 2025 SITTA — Universitas Terbuka. Sistem Informasi Distribusi Bahan Ajar.
+    </footer>
+  </main>
+
+  <!-- modal konfirmasi logout -->
+  <div class="modal-overlay" id="logoutModal">
+    <div class="modal">
+      <h3>🚪 Konfirmasi Logout</h3>
+      <p>Apakah Anda yakin ingin keluar dari SITTA?</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelLogoutBtn">Batal</button>
+        <button class="btn btn-danger" id="confirmLogoutBtn">Ya, Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- overlay zoom gambar -->
+  <div class="zoom-overlay" id="zoomOverlay"><img src="" alt=""></div>
+
+  <!-- tempat notifikasi -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>initTrackingPage();</script>
+</body>
+</html>

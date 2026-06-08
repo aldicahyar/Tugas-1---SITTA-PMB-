@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA — Mengalihkan...</title>
+  <script>
+    // cek udah login apa belum, kalau udah langsung ke dashboard
+    if (sessionStorage.getItem('currentUser')) {
+      window.location.replace('dashboard.html');
+    } else {
+      window.location.replace('login.html');
+    }
+  </script>
+</head>
+<body style="background-color: #1a1c23; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif;">
+  <p>Mengalihkan halaman...</p>
+</body>
+</html>

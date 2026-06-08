@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Informasi Stok Bahan Ajar SITTA - Universitas Terbuka">
+  <title>Stok Bahan Ajar — SITTA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- sidebar navigasi -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">SI</div>
+      <h2>SITTA</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Menu Utama</div>
+      <a href="dashboard.html" class="nav-link" id="navDashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="tracking.html" class="nav-link" id="navTracking">
+        <span class="nav-icon">📦</span> Tracking Pengiriman
+      </a>
+      <a href="stok.html" class="nav-link active" id="navStok">
+        <span class="nav-icon">📚</span> Stok Bahan Ajar
+      </a>
+      <div class="nav-section">Akun</div>
+      <a href="#" class="nav-link" id="logoutLink">
+        <span class="nav-icon">🚪</span> Logout
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div>
+          <div class="user-name" id="sidebarUserName">User</div>
+          <div class="user-role" id="sidebarUserRole">Role</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- konten utama -->
+  <main class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <h1>Stok Bahan Ajar</h1>
+      </div>
+      <div class="flex gap-1">
+        <button class="btn btn-primary btn-sm" id="addStokBtn">➕ Tambah Stok</button>
+        <button class="btn btn-secondary btn-sm" id="printBtn">🖨 Cetak</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <!-- navigasi breadcrumb -->
+      <nav class="breadcrumb fade-in" aria-label="breadcrumb">
+        <a href="dashboard.html">🏠 Beranda</a>
+        <span class="separator">/</span>
+        <span class="current">Stok Bahan Ajar</span>
+      </nav>
+
+      <!-- pencarian dan info -->
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-3 fade-in-up">
+        <p class="text-secondary" style="font-size:.88rem">
+          Menampilkan <strong id="rowCount">0</strong> data bahan ajar
+        </p>
+        <div class="search-bar">
+          <input type="text" class="form-control" id="searchStok" placeholder="Cari kode, nama, atau jenis...">
+        </div>
+      </div>
+
+      <!-- tabel stok -->
+      <div class="table-wrapper fade-in-up" style="animation-delay:.1s">
+        <table class="table" id="stokTable">
+          <thead>
+            <tr>
+              <th data-sort="no">No</th>
+              <th data-sort="kodeLokasi">Kode Lokasi <span class="sort-icon">▲</span></th>
+              <th data-sort="kodeBarang">Kode Barang <span class="sort-icon">▲</span></th>
+              <th data-sort="namaBarang">Nama Barang <span class="sort-icon">▲</span></th>
+              <th data-sort="jenisBarang">Jenis <span class="sort-icon">▲</span></th>
+              <th data-sort="edisi">Edisi <span class="sort-icon">▲</span></th>
+              <th data-sort="stok">Stok <span class="sort-icon">▲</span></th>
+              <th>Cover</th>
+              <th id="aksiHeader" style="display:none">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="stokTableBody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- tampilan kalau kosong -->
+      <div class="empty-state" id="stokEmpty" style="display:none">
+        <div class="icon">🔍</div>
+        <h3>Data tidak ditemukan</h3>
+        <p>Coba kata kunci lain.</p>
+      </div>
+    <!-- footer -->
+    <footer class="site-footer">
+      &copy; 2025 SITTA — Universitas Terbuka. Sistem Informasi Distribusi Bahan Ajar.
+    </footer>
+  </main>
+
+  <!-- modal konfirmasi logout -->
+  <div class="modal-overlay" id="logoutModal">
+    <div class="modal">
+      <h3>🚪 Konfirmasi Logout</h3>
+      <p>Apakah Anda yakin ingin keluar dari SITTA?</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelLogoutBtn">Batal</button>
+        <button class="btn btn-danger" id="confirmLogoutBtn">Ya, Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal tambah stok baru -->
+  <div class="modal-overlay" id="addStokModal">
+    <div class="modal">
+      <h3>➕ Tambah Stok Bahan Ajar</h3>
+      <p>Isi data bahan ajar baru di bawah ini.</p>
+      <div class="form-group">
+        <label class="form-label" for="inputKodeLokasi">Kode Lokasi</label>
+        <input type="text" id="inputKodeLokasi" class="form-control" placeholder="Contoh: 0JKT01">
+        <div class="form-error" id="errKodeLokasi"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputKodeBarang">Kode Barang</label>
+        <input type="text" id="inputKodeBarang" class="form-control" placeholder="Contoh: EKMA4216">
+        <div class="form-error" id="errKodeBarang"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputNamaBarang">Nama Barang</label>
+        <input type="text" id="inputNamaBarang" class="form-control" placeholder="Nama bahan ajar">
+        <div class="form-error" id="errNamaBarang"></div>
+      </div>
+      <div class="flex gap-2">
+        <div class="form-group flex-1">
+          <label class="form-label" for="inputJenisBarang">Jenis</label>
+          <select id="inputJenisBarang" class="form-control">
+            <option value="BMP">BMP</option>
+            <option value="Non-BMP">Non-BMP</option>
+            <option value="Kit">Kit</option>
+          </select>
+        </div>
+        <div class="form-group flex-1">
+          <label class="form-label" for="inputEdisi">Edisi</label>
+          <input type="number" id="inputEdisi" class="form-control" placeholder="1" min="1">
+          <div class="form-error" id="errEdisi"></div>
+        </div>
+        <div class="form-group flex-1">
+          <label class="form-label" for="inputStok">Stok</label>
+          <input type="number" id="inputStok" class="form-control" placeholder="0" min="0">
+          <div class="form-error" id="errStok"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelAddStok">Batal</button>
+        <button class="btn btn-primary" id="submitAddStok">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- overlay zoom gambar -->
+  <div class="zoom-overlay" id="zoomOverlay"><img src="" alt=""></div>
+
+  <!-- tempat notifikasi -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>initStokPage();</script>
+</body>
+</html>
